@@ -19,8 +19,6 @@ interface AppProps {
   sources?: MessageSource[];
 }
 
-const DIGIT_REGEX = /^[1-9]$/;
-
 function messageKey(message: ParsedMessage): string {
   return `${message.source}:${message.uuid}`;
 }
@@ -120,13 +118,6 @@ export function App({ cwd, initialProjectFilter, sources }: AppProps) {
     }
     if (key.return) {
       selectItem(selectedIndex);
-      return;
-    }
-    if (DIGIT_REGEX.test(input)) {
-      const index = Number.parseInt(input, 10) - 1;
-      if (index < results.length) {
-        selectItem(index);
-      }
       return;
     }
     if ((key.ctrl && input === "r") || (key.tab && key.shift)) {
@@ -230,7 +221,7 @@ export function App({ cwd, initialProjectFilter, sources }: AppProps) {
           <Text color="green">Copied!</Text>
         ) : (
           <Text color="gray" dimColor>
-            ↑↓ navigate · 1-9 jump · ⏎ copy · ^R mode · esc quit
+            ↑↓ navigate · ⏎ copy · ^R mode · esc quit
           </Text>
         )}
         <Text>

@@ -32,7 +32,11 @@ jobs:
       - name: Create release PR or publish
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish: npm run release
+          publish-script: npm run release
+          version-script: npm run changeset:version
+          commit-message: Version Packages
+          pr-title: Version Packages
+          create-github-releases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"

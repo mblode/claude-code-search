@@ -210,7 +210,8 @@ program.action(async () => {
 
   const list = Boolean(opts.list);
   const searchQuery = opts.search ?? null;
-  const nonInteractive = list || searchQuery !== null || !isTTY();
+  const nonInteractive =
+    list || searchQuery !== null || opts.input === false || !isTTY();
 
   if (nonInteractive) {
     const code = await runNonInteractive({

@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  build:
+  changeset:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,6 +28,23 @@ jobs:
         if: github.head_ref != 'changeset-release/main'
         run: npx --no-install changeset status --since origin/main
 
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
       - name: Lint
         run: npm run lint
 
@@ -39,3 +56,26 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  packed-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.11.0
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke packed CLI (Claude + Cursor SQLite)
+        run: npm run smoke:pack
