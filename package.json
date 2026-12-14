@@ -57,6 +57,7 @@
     "prepare": "lefthook install || true",
     "prepublishOnly": "npm run build",
     "release": "npm run build && changeset publish",
+    "smoke:pack": "node scripts/smoke-packed.mjs",
     "start": "node dist/cli.js",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"
