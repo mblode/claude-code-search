@@ -1,5 +1,11 @@
 # claude-code-search
 
+## 1.3.1
+
+### Patch Changes
+
+- 21b8373: Honour `--no-input` in a terminal (print data instead of opening the UI) and let digits be typed into the search box instead of jumping to a result.
+
 ## 1.3.0
 
 ### Minor Changes
