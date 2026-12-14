@@ -28,6 +28,22 @@ jobs:
         if: github.head_ref != 'changeset-release/main'
         run: npx --no-install changeset status --since origin/main
 
+      - name: Verify versioning without publishing
+        run: |
+          fixture=$(mktemp -d "$PWD/version-test.XXXXXX")
+          cp package.json "$fixture/"
+          mkdir "$fixture/.changeset"
+          cp .changeset/config.json "$fixture/.changeset/"
+          ln -s "$PWD/node_modules" "$fixture/node_modules"
+          cd "$fixture"
+          printf '%s\n' '---' '"claude-code-search": patch' '---' 'Smoke test' > .changeset/smoke.md
+          npm run changeset:version
+          test ! -e .changeset/smoke.md
+          status=0
+          npm run changeset:version > empty.log 2>&1 || status=$?
+          test "$status" -eq 1
+          grep -F 'No unreleased changesets found' empty.log
+
   build:
     runs-on: ubuntu-latest
     steps:
