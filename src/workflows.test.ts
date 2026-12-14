@@ -30,11 +30,11 @@ describe("workflows", () => {
     const lockPath = join(import.meta.dirname, "..", "package-lock.json");
     const lock = JSON.parse(await readFile(lockPath, "utf-8"));
     const cli = lock.packages["node_modules/@changesets/cli"];
-    expect(cli.version).toMatch(/^2\./);
-    expect(text).toMatch(/changesets\/action@[a-f0-9]{40} # v1\./);
-    expect(text).toMatch(/^\s+publish: npm run release$/m);
-    expect(text).toMatch(/^\s+version: npm run changeset:version$/m);
-    expect(text).not.toMatch(/^\s+(?:publish|version)-script:/m);
+    expect(cli.version).toMatch(/^3\./);
+    expect(text).toMatch(/changesets\/action@[a-f0-9]{40} # v2\./);
+    expect(text).toMatch(/^\s+publish-script: npm run release$/m);
+    expect(text).toMatch(/^\s+version-script: npm run changeset:version$/m);
+    expect(text).not.toMatch(/^\s+(?:publish|version):/m);
   });
 
   it("runs the changeset check as its own job, apart from tests", async () => {
